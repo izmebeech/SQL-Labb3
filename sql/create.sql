@@ -45,4 +45,4 @@ group by instructor.id, instructor.name;
 select instructor.name
 from instructor
 left join workout_class on instructor.id = workout_class.instructor_id
-where workout_class.id is null
+where workout_class.id is null;
