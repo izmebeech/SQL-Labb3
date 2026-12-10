@@ -33,3 +33,16 @@ values ('Pilates','Monday', '09:00:00', 15, 2),
        ('Qi gong', 'Friday', '17:00:00', 25, 2);
 
 select * from workout_class;
+
+-- Uppgift 3c Group by antal pass per instruktör
+
+select instructor.name, count(workout_class.id) as antal_pass
+from instructor
+left join workout_class on instructor.id = workout_class.instructor_id
+group by instructor.id, instructor.name;
+
+-- Uppgift 3d instruktörer utan pass (left join)
+select instructor.name
+from instructor
+left join workout_class on instructor.id = workout_class.instructor_id
+where workout_class.id is null
